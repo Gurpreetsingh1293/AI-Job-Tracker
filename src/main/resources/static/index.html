@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Tracker</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <header class="glass-panel">
+        <div class="header-content">
+            <h1><i class="fa-solid fa-briefcase"></i> AI Job Tracker</h1>
+            <p>Smart job application tracking powered by Gemini</p>
+        </div>
+        <button id="addJobBtn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add New Job</button>
+    </header>
+
+    <main class="dashboard">
+        <!-- Stats Section -->
+        <section class="stats-container">
+            <div class="stat-card glass-panel">
+                <i class="fa-solid fa-list-check stat-icon text-blue"></i>
+                <div class="stat-details">
+                    <h3>Total Applications</h3>
+                    <h2 id="totalJobs">0</h2>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <i class="fa-solid fa-paper-plane stat-icon text-green"></i>
+                <div class="stat-details">
+                    <h3>Applied</h3>
+                    <h2 id="appliedJobs">0</h2>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <i class="fa-solid fa-comments stat-icon text-purple"></i>
+                <div class="stat-details">
+                    <h3>Interviews</h3>
+                    <h2 id="interviewJobs">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <div class="content-grid">
+            <!-- Jobs List -->
+            <section class="jobs-list glass-panel">
+                <div class="section-header">
+                    <h2>Recent Jobs</h2>
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search companies...">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="jobsTable">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTableBody">
+                            <!-- JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- AI Analysis Panel -->
+            <section class="ai-panel glass-panel" id="aiPanel">
+                <div class="ai-panel-placeholder" id="aiPlaceholder">
+                    <i class="fa-solid fa-robot pulse"></i>
+                    <h3>AI Insights</h3>
+                    <p>Select a job or add a new one with a description to generate AI insights and application tips.</p>
+                </div>
+                <div class="ai-content hidden" id="aiContent">
+                    <div class="ai-header">
+                        <h2><i class="fa-solid fa-sparkles text-purple"></i> Gemini Analysis</h2>
+                        <span id="aiDifficultyBadge" class="badge">Difficulty</span>
+                    </div>
+                    
+                    <div class="ai-section">
+                        <h4><i class="fa-solid fa-bullseye"></i> Recommended Action</h4>
+                        <p id="aiAction" class="highlight-text"></p>
+                    </div>
+
+                    <div class="ai-grid">
+                        <div class="ai-card">
+                            <h4><i class="fa-solid fa-check-circle text-green"></i> Required Skills</h4>
+                            <ul id="aiRequiredSkills"></ul>
+                        </div>
+                        <div class="ai-card">
+                            <h4><i class="fa-solid fa-lightbulb text-yellow"></i> Application Tips</h4>
+                            <ul id="aiTips"></ul>
+                        </div>
+                    </div>
+
+                    <div class="ai-section" id="aiRedFlagsSection">
+                        <h4><i class="fa-solid fa-triangle-exclamation text-red"></i> Red Flags</h4>
+                        <ul id="aiRedFlags"></ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Adding/Editing Job -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Job</h2>
+                <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="jobForm">
+                <input type="hidden" id="jobId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title *</label>
+                        <input type="text" id="jobTitle" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="Wishlist">Wishlist</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Job Description (Paste for AI Analysis)</label>
+                    <textarea id="jobDescription" rows="6" placeholder="Paste the full job description here..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="analyzeBtn" class="btn btn-secondary" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Save & Analyze
+                    </button>
+                    <button type="submit" class="btn btn-primary">Save Only</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast glass-panel">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="toastMessage">Notification</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

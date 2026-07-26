@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    pom.xml — Maven Project Object Model
+    =====================================
+    This file is the "blueprint" for our project. Maven reads it to:
+      1. Know what external libraries (dependencies) to download
+      2. Know how to compile and package our code
+      3. Know what version of Java we're using
+
+    Think of it like a package.json in Node.js, or requirements.txt in Python.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- The version of Maven's POM format. Always 4.0.0 for modern projects. -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        PARENT — Spring Boot's parent POM
+        ==================================
+        By declaring spring-boot-starter-parent as our parent, we inherit:
+          - Sensible default configurations
+          - Pre-tested, compatible versions for all Spring libraries
+          - No need to specify versions on most dependencies (Spring manages them)
+
+        Think of it as inheriting a "starter kit" from Spring Boot.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <!-- relativePath empty = download from Maven Central (the internet) -->
+        <relativePath/>
+    </parent>
+
+    <!--
+        PROJECT COORDINATES — Maven's way of uniquely identifying your project
+        =======================================================================
+        groupId    : Like a namespace/company. Reverse domain convention.
+        artifactId : The project/module name. Used as the output .jar filename.
+        version    : Current version. SNAPSHOT = still in development.
+        packaging  : jar = a standalone executable Java archive.
+    -->
+    <groupId>com.jobtracker</groupId>
+    <artifactId>resume-job-tracker</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Resume Job Tracker</name>
+    <description>AI-Powered Job Application Tracker — Phase 1: Spring Boot Foundation</description>
+
+    <!--
+        PROPERTIES — Project-wide variables
+        =====================================
+        We define Java version here once, and Maven uses it everywhere.
+        Spring Boot 3.x REQUIRES Java 17 or higher.
+        We target Java 21 (the latest Long-Term Support release).
+    -->
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <!--
+        DEPENDENCIES — The external libraries our app needs
+        ====================================================
+        Each dependency has:
+          - groupId    : The organization that made the library
+          - artifactId : The specific library name
+          - scope      : When is it needed? (compile=always, test=only during testing, runtime=only when running)
+
+        We are adding ONLY what Phase 1 needs. We'll add more in later phases.
+    -->
+    <dependencies>
+
+        <!--
+            1. spring-boot-starter-web
+            ===========================
+            Gives us everything needed to build a REST API:
+              - Embedded Tomcat web server (no need to install Tomcat separately)
+              - Spring MVC (routes HTTP requests to our Java methods)
+              - Jackson (converts Java objects to/from JSON automatically)
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <!-- No <version> needed — Spring Boot parent manages it -->
+        </dependency>
+
+        <!--
+            2. spring-boot-starter-data-jpa
+            ================================
+            JPA = Java Persistence API — the standard way Java talks to databases.
+            This starter gives us:
+              - Hibernate (the most popular JPA implementation)
+              - Spring Data JPA (lets us create database queries with almost zero code)
+              - Automatic table creation from our Java classes (@Entity annotations)
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            3. h2 (H2 Database)
+            ====================
+            H2 is an in-memory database written in Java.
+            "In-memory" means:
+              - It runs INSIDE our application process (no separate DB server needed)
+              - Data is created fresh every time we start the app
+              - Perfect for development and learning
+
+            scope=runtime: H2 is only needed when the app is running, not at compile time.
+            We'll switch to a real database (PostgreSQL/MySQL) in production later.
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            4. spring-boot-starter-test
+            ============================
+            Bundles testing libraries we'll use later:
+              - JUnit 5 (the testing framework)
+              - Mockito (for creating mock/fake objects in tests)
+              - Spring Test utilities
+
+            scope=test: These libraries are ONLY included during testing, not in the final app.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!--
+        BUILD — How Maven compiles and packages our project
+        =====================================================
+        The spring-boot-maven-plugin does two important things:
+          1. Repackages our .jar so it's executable (java -jar app.jar)
+          2. Enables "hot reload" during development with spring-boot:run
+    -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <!--
+                    No <version> needed here either — inherited from parent.
+                    This plugin is what makes `mvn spring-boot:run` work.
+                -->
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

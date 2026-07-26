@@ -1,0 +1,53 @@
+# =============================================================================
+# requirements.txt — Python Dependencies for the AI Agent
+# =============================================================================
+# Install all of these with:  pip install -r requirements.txt
+#
+# NOTE: Using flexible version ranges (>=) instead of exact pins
+# to ensure compatibility with Python 3.14.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# FastAPI — The web framework for our Python API
+# -----------------------------------------------------------------------------
+# FastAPI is modern, fast, and automatically generates API documentation.
+# Visit http://localhost:8001/docs after starting to see the auto-generated UI!
+fastapi>=0.115.0
+
+# Uvicorn — The ASGI web server that runs FastAPI
+# (Like Tomcat for Spring Boot, but for Python async apps)
+uvicorn[standard]>=0.32.0
+
+# -----------------------------------------------------------------------------
+# LangChain — The AI application framework
+# -----------------------------------------------------------------------------
+# LangChain 0.3.x supports numpy 2.x which has Python 3.14 wheels
+langchain>=0.3.0
+
+# LangChain's Google Gemini integration (v2.x works with langchain 0.3.x)
+langchain-google-genai>=2.0.0
+
+# LangChain Groq integration (extremely fast Llama 3 cloud inference)
+langchain-groq>=0.1.0
+
+# LangChain community integrations (extra tools and utilities)
+langchain-community>=0.3.0
+
+# -----------------------------------------------------------------------------
+# LangGraph — Builds AI workflows as stateful graphs
+# -----------------------------------------------------------------------------
+# LangGraph lets you define multi-step AI workflows where each node
+# is a processing step (e.g., "extract skills", "rate difficulty")
+langgraph>=0.2.0
+
+# -----------------------------------------------------------------------------
+# Utilities
+# -----------------------------------------------------------------------------
+# python-dotenv: Loads your GEMINI_API_KEY from the .env file
+python-dotenv>=1.0.1
+
+# pydantic: Data validation — FastAPI uses this to validate request/response shapes
+pydantic>=2.7.4
+
+# Groq integration (extremely fast Llama 3 cloud inference)
+langchain-groq>=0.1.0

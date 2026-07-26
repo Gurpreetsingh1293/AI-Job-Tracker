@@ -1,0 +1,26 @@
+# =============================================================================
+# .gitignore — Files Git should NEVER track or upload to GitHub
+# =============================================================================
+
+# Secret keys — NEVER upload these!
+.env
+
+# Python cache files (auto-generated, not needed in version control)
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment folder (if you create one)
+venv/
+.venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
+target/

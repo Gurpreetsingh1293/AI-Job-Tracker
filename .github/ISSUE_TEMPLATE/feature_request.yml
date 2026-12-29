@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a new feature, enhancement, or developer improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing an improvement! Check existing issues to see if it's already being discussed.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Area
+      options:
+        - Backend (Spring Boot / Java)
+        - AI Agent (FastAPI / LangGraph / Python)
+        - Frontend (HTML / CSS / JS)
+        - DevOps / Testing / Docs
+        - Full-stack
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What problem does this solve? Why would it be useful?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any alternative designs or workarounds you considered.
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Contributing
+      options:
+        - label: I would be interested in working on a PR for this feature.

@@ -28,7 +28,7 @@ langchain>=0.3.0
 langchain-google-genai>=2.0.0
 
 # LangChain Groq integration (extremely fast Llama 3 cloud inference)
-langchain-groq>=0.1.0
+langchain-groq>=1.2.1
 
 # LangChain community integrations (extra tools and utilities)
 langchain-community>=0.3.0
@@ -50,4 +50,4 @@ python-dotenv>=1.0.1
 pydantic>=2.7.4
 
 # Groq integration (extremely fast Llama 3 cloud inference)
-langchain-groq>=0.1.0
+langchain-groq>=1.2.1

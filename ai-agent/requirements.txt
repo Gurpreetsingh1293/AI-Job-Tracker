@@ -47,7 +47,7 @@ langgraph>=0.2.0
 python-dotenv>=1.0.1
 
 # pydantic: Data validation — FastAPI uses this to validate request/response shapes
-pydantic>=2.7.4
+pydantic>=2.14.4
 
 # Groq integration (extremely fast Llama 3 cloud inference)
 langchain-groq>=0.1.0

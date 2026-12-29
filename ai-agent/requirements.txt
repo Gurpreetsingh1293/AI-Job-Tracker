@@ -16,7 +16,7 @@ fastapi>=0.115.0
 
 # Uvicorn — The ASGI web server that runs FastAPI
 # (Like Tomcat for Spring Boot, but for Python async apps)
-uvicorn[standard]>=0.32.0
+uvicorn[standard]>=0.58.0
 
 # -----------------------------------------------------------------------------
 # LangChain — The AI application framework

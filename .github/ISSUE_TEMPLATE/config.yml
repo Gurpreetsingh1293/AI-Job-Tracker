@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/Gurpreetsingh1293/AI-Job-Tracker/security/advisories/new
+    about: Please report security issues privately via GitHub Security Advisories.
+  - name: Contributing Guide
+    url: https://github.com/Gurpreetsingh1293/AI-Job-Tracker/blob/main/CONTRIBUTING.md
+    about: Read setup instructions, coding guidelines, and PR expectations.

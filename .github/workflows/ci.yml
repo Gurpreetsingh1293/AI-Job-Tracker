@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Spring Boot Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build and run tests
+        run: mvn -B test
+
+  ai-agent:
+    name: Python AI Agent Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python files
+        run: python -m compileall -q ai-agent
+
+      - name: Validate requirements install & run pytest if present
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ai-agent/requirements.txt
+          if [ -d "ai-agent/tests" ]; then
+            pip install pytest
+            pytest ai-agent/tests
+          else
+            echo "No ai-agent/tests directory yet — skipping pytest."
+          fi

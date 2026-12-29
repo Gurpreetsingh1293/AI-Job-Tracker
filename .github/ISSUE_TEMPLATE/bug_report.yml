@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a bug or unexpected behavior in AI Job Tracker
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please check existing issues first to avoid duplicates.
+        **Never paste API keys, `.env` contents, or sensitive personal data.**
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Backend (Spring Boot / Java)
+        - AI Agent (FastAPI / LangGraph / Python)
+        - Frontend (HTML / CSS / JS)
+        - Docs / CI / Setup
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Steps needed to reproduce the behavior.
+      placeholder: |
+        1. Start the AI agent / Spring Boot server
+        2. Go to ...
+        3. Click / send request ...
+        4. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste any relevant error messages, stack traces, or screenshots.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: e.g., OS, Java version, Python version, browser
+      placeholder: Windows 11, Java 21, Python 3.12, Chrome

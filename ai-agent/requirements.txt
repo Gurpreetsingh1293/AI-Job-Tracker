@@ -25,7 +25,7 @@ uvicorn[standard]>=0.32.0
 langchain>=0.3.0
 
 # LangChain's Google Gemini integration (v2.x works with langchain 0.3.x)
-langchain-google-genai>=2.0.0
+langchain-google-genai>=4.6.1
 
 # LangChain Groq integration (extremely fast Llama 3 cloud inference)
 langchain-groq>=0.1.0
